@@ -13,10 +13,10 @@ import '../Page/Cart.dart';
 import '../Page/Equipments.dart';
 import '../../../Order/presentation/page/Orders.dart';
 import '../../../../Home.dart';
-import '../../../../cubit/add_tofavorites_cubit.dart';
-import '../../../../cubit/counter_cubit.dart';
+import '../../../GetIn/cubit/add_tofavorites_cubit.dart';
+import '../../../GetIn/cubit/counter_cubit.dart';
 
-import '../../../../cubit/categuries_cubit_cubit.dart';
+import '../../../GetIn/cubit/categuries_cubit_cubit.dart';
 import '../Page/Faveorits.dart';
 import '../../../../Widgets/SideBarXCustom.dart';
 

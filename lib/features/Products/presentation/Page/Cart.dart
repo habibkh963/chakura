@@ -4,7 +4,7 @@ import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../cubit/counter_cubit.dart';
+import '../../../GetIn/cubit/counter_cubit.dart';
 
 import '../../data/DataProviders/LocalDB.dart';
 import '../Blocs/bloc/addto_hive_bloc.dart';

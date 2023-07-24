@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../../cubit/add_tofavorites_cubit.dart';
-import '../../../../cubit/counter_cubit.dart';
+import '../../../GetIn/cubit/add_tofavorites_cubit.dart';
+import '../../../GetIn/cubit/counter_cubit.dart';
 import '../../../../main.dart';
 import '../../../../core/themes/Thems.dart';
 import '../Widget/Fav&CartWidget.dart';

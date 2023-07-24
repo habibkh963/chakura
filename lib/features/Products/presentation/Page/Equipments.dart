@@ -8,7 +8,7 @@ import '../../../../InjectionContainer.dart';
 import '../../../../Widgets/CateguriesItem.dart';
 
 import '../../../../core/themes/Thems.dart';
-import '../../../../cubit/categuries_cubit_cubit.dart';
+import '../../../GetIn/cubit/categuries_cubit_cubit.dart';
 import 'package:swipeable_card_stack/swipeable_card_stack.dart';
 
 import 'EquipmentDiatels.dart';

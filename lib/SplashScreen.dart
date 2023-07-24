@@ -9,7 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 
 import 'features/Products/presentation/Widget/CustombottomBar.dart';
-import 'bloc/splass_bloc.dart';
+
 import 'core/themes/Thems.dart';
 
 class SplashScreen extends StatelessWidget {

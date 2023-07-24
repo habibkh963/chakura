@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../../core/Constants.dart';
 import '../../../../core/errors/Exception.dart';
 import '../../../Products/Domain/entities/Product.dart';
 import '../../../Products/data/Model/ProductModel.dart';
@@ -10,9 +11,6 @@ import '../../Domain/entities/Orders.dart';
 import '../model/OrdersModel.dart';
 
 class OrderRemoteDataSourceImplemintation {
-  static const baseUrl =
-      'https://chakura-5bb7f-default-rtdb.asia-southeast1.firebasedatabase.app/';
-
   Future<Unit?> add_Order(Orders order) async {
     var body = jsonEncode({
       "fullName": order.fullName,

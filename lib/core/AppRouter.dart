@@ -11,13 +11,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../InjectionContainer.dart';
 import '../SplashScreen.dart';
-import '../bloc/splass_bloc.dart';
 
+import '../features/GetIn/bloc/splass_bloc.dart';
 import '../features/Products/presentation/Blocs/bloc/get_add_up_delete_bloc.dart';
 import '../features/Products/presentation/Cubit/Navigationcubit/navidation_cubit.dart';
 import '../features/Products/presentation/Page/AddNewProduct.dart';
 import '../features/Products/presentation/Widget/CustombottomBar.dart';
-import '../features/getInScreen.dart/Login.dart';
+import '../features/GetIn/Login.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {

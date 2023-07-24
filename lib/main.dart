@@ -3,17 +3,17 @@ import 'package:chakura/features/Products/data/DataProviders/LocalDB.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../cubit/add_tofavorites_cubit.dart';
+import 'features/GetIn/cubit/add_tofavorites_cubit.dart';
 
 import 'InjectionContainer.dart';
 import 'SplashScreen.dart';
-import 'bloc/splass_bloc.dart';
+
 import 'InjectionContainer.dart' as dependency;
 import 'core/themes/Thems.dart';
 import 'features/Products/presentation/Blocs/bloc/addto_hive_bloc.dart';
 
 import 'features/Products/presentation/Blocs/bloc/get_add_up_delete_bloc.dart';
-import 'features/getInScreen.dart/Login.dart';
+import 'features/GetIn/Login.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
