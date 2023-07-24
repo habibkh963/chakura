@@ -15,6 +15,20 @@ class GetElectronicProEvent extends GetAddUpDeleteEvent {
   List<Object> get props => [];
 }
 
+class GetFurnitureProEvent extends GetAddUpDeleteEvent {
+  const GetFurnitureProEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class GetGameProEvent extends GetAddUpDeleteEvent {
+  const GetGameProEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
 class AddProductEvent extends GetAddUpDeleteEvent {
   final Product pro;
   const AddProductEvent({required this.pro});

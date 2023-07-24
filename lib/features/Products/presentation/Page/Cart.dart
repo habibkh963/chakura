@@ -1,3 +1,6 @@
+import 'package:chakura/features/Order/presentation/page/ConfirmOrder.dart';
+import 'package:chakura/features/Order/presentation/page/Orders.dart';
+import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,13 +12,22 @@ import '../Widget/Fav&CartWidget.dart';
 
 class Cart extends StatelessWidget {
   Cart({super.key});
+
   @override
   Widget build(BuildContext context) {
     var media = MediaQuery.of(context).size;
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          context.read<AddtoHiveBloc>().getTotal();
+          double total = context.read<AddtoHiveBloc>().total;
+
+          Navigator.of(context).pushNamed(ConfirmOrder.routeName, arguments: {
+            "ls": context.read<AddtoHiveBloc>().ls,
+            'total': total
+          });
+        },
         child: Icon(Icons.abc),
       ),
       body: SafeArea(
@@ -38,14 +50,13 @@ class Cart extends StatelessWidget {
             height: media.height * 0.75,
             child: BlocBuilder<AddtoHiveBloc, AddtoHiveState>(
               bloc: context.read<AddtoHiveBloc>()
-                ..add(GetItems(box: LocalDB.instance.getCartsBox())),
+                ..add(GetCartItems(box: LocalDB.instance.getCartsBox())),
               builder: (context, state) {
-                if (state is ItemsLoaded) {
+                if (state is CartItemsLoaded) {
                   return RefreshIndicator(
                     onRefresh: () async {
-                      context
-                          .read<AddtoHiveBloc>()
-                          .add(GetItems(box: LocalDB.instance.getCartsBox()));
+                      context.read<AddtoHiveBloc>().add(
+                          GetCartItems(box: LocalDB.instance.getCartsBox()));
                     },
                     child: ListView.builder(
                         itemCount: state.products.length,
@@ -59,22 +70,22 @@ class Cart extends StatelessWidget {
                                 color: Colors.white,
                               ),
                             ),
-                            key: Key('item ${state.products[index].id}'),
+                            key: UniqueKey(),
                             direction: DismissDirection.endToStart,
                             onDismissed: (direction) {
                               if (direction == DismissDirection.endToStart) {
                                 context.read<AddtoHiveBloc>().add(
-                                    RemoveFromLocalEvent(
+                                    RemoveFromCartLocalEvent(
                                         pro: state.products[index],
                                         box: LocalDB.instance.getCartsBox()));
                                 Future.delayed(const Duration(seconds: 1));
-                                context.read<AddtoHiveBloc>().add(GetItems(
+                                context.read<AddtoHiveBloc>().add(GetCartItems(
                                     box: LocalDB.instance.getCartsBox()));
                               }
                             },
                             child: FavAndCartWidget(
                                 isCart: true,
-                                pro: state.products[index],
+                                cart: state.products[index],
                                 media: media),
                           );
                         }),

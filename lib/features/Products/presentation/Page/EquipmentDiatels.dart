@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../Widgets/CateguriesItem.dart';
 import '../../../../main.dart';
 import '../../../../core/themes/Thems.dart';
+import '../../Domain/entities/CartProduct.dart';
 import '../../Domain/entities/Product.dart';
 import '../../data/DataProviders/LocalDB.dart';
 import '../Blocs/bloc/get_add_up_delete_bloc.dart';
@@ -217,7 +218,7 @@ class _EquipmentDiatelsState extends State<EquipmentDiatels> {
                             context.read<AddtoHiveBloc>().contain
                                 ? {
                                     context.read<AddtoHiveBloc>()
-                                      ..add(RemoveFromLocalEvent(
+                                      ..add(RemoveFromFavoritesLocalEvent(
                                           pro: pro,
                                           box: LocalDB.instance
                                               .getFavoritesBox()))
@@ -254,7 +255,17 @@ class _EquipmentDiatelsState extends State<EquipmentDiatels> {
                     ),
                     InkWell(
                       onTap: () async {
-                        await LocalDB.instance.getCartsBox().put(pro.id, pro);
+                        await LocalDB.instance.getCartsBox().put(
+                            pro.id,
+                            CartProduct(
+                                id: pro.id,
+                                img: pro.img,
+                                pName: pro.pName,
+                                brand: pro.brand,
+                                creatorId: pro.creatorId,
+                                totalPrice: pro.price,
+                                quantity: 0,
+                                type: pro.type));
                         print('Cart');
                       },
                       child: Container(

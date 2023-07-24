@@ -21,6 +21,13 @@ class CustomInput extends StatelessWidget {
       width: media.width * 0.9,
       height: media.height * 0.061,
       child: TextFormField(
+        validator: (value) {
+          if (value!.length < 2) {
+            return "too short input";
+          }
+
+          return null;
+        },
         controller: controller,
         style: TextStyle(color: Colors.white),
         textAlign: TextAlign.start,

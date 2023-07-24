@@ -1,5 +1,8 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'dart:developer';
 
+import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hive/hive.dart';
 
@@ -37,9 +40,23 @@ class ProductRepositryImpl implements ProductsRepositry {
     }
   }
 
+  // ignore: non_constant_identifier_names
   @override
-  Future<Either<Failure, Unit>> add_Product(Product? pro) async {
-    return _getMesseg(() => remoteDataSource.add_Product(pro!));
+  Future<Either<Failure, Unit>> add_Product(Product pro) async {
+    print("object");
+    if (await networkInfo.isConnected) {
+      try {
+        print("object2");
+
+        await remoteDataSource.add_Product(pro);
+        return Right(unit);
+      } on ServiceException {
+        return Left(ServicesFailure());
+      }
+    } else {
+      // if i had a local data i need to try get products if null throw error
+      return Left(OffLineFailure());
+    }
   }
 
   @override
@@ -91,14 +108,18 @@ class ProductRepositryImpl implements ProductsRepositry {
 //   }
   @override
   Future<Either<Failure, Unit>> remove_Product_FromLocal(
-      Box box, Product? pro) async {
+      Box box, Product? pro, CartProduct? pro2) async {
     try {
-      localDB.removeProduct(box, pro!);
+      if (pro == null) {
+        localDB.removeProduct(box, null, pro2);
+      } else {
+        localDB.removeProduct(box, pro, null);
+      }
+
       return Right(unit);
     } catch (e) {
       return Left(OffLineFailure());
     }
-    throw UnimplementedError();
   }
 
   @override
@@ -145,8 +166,19 @@ class ProductRepositryImpl implements ProductsRepositry {
   Future<Either<Failure, List<Product>>> get_all_favorites_products(
       Box box) async {
     try {
-      final favoritesProducts = await localDB.getProducts(box);
+      final favoritesProducts = await localDB.getFavoritesProducts(box);
       return Right(favoritesProducts);
+    } on ServiceException {
+      return Left(ServicesFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CartProduct>>> get_all_carts_products(
+      Box box) async {
+    try {
+      final cartProducts = await localDB.getCartProducts(box);
+      return Right(cartProducts);
     } on ServiceException {
       return Left(ServicesFailure());
     }

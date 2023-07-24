@@ -11,7 +11,7 @@ import 'bloc/splass_bloc.dart';
 import 'InjectionContainer.dart' as dependency;
 import 'core/themes/Thems.dart';
 import 'features/Products/presentation/Blocs/bloc/addto_hive_bloc.dart';
-import 'features/Products/presentation/Blocs/bloc/fur_bloc.dart';
+
 import 'features/Products/presentation/Blocs/bloc/get_add_up_delete_bloc.dart';
 import 'features/getInScreen.dart/Login.dart';
 
@@ -32,14 +32,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // BlocProvider(
-        //   create: (context) => dependecy<AddtoHiveBloc>(),
-        // ),
+        BlocProvider(
+          create: (context) => dependecy<AddtoHiveBloc>(),
+        ),
         BlocProvider<GetAddUpDeleteBloc>(
           create: (context) => dependecy<GetAddUpDeleteBloc>(),
-        ),
-        BlocProvider<FurBloc>(
-          create: (context) => dependecy<FurBloc>(),
         ),
       ],
       child: MaterialApp(

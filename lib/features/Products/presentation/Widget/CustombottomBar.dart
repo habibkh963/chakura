@@ -1,3 +1,4 @@
+import 'package:chakura/features/Products/presentation/Cubit/cubit/quantity_cubit_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -5,12 +6,12 @@ import 'package:sidebarx/sidebarx.dart';
 import '../../../../InjectionContainer.dart';
 import '../../../../core/themes/Thems.dart';
 import '../Blocs/bloc/addto_hive_bloc.dart';
-import '../Blocs/bloc/fur_bloc.dart';
+
 import '../Blocs/bloc/get_add_up_delete_bloc.dart';
 import '../Cubit/Navigationcubit/navidation_cubit.dart';
 import '../Page/Cart.dart';
 import '../Page/Equipments.dart';
-import '../../../Order/page/Orders.dart';
+import '../../../Order/presentation/page/Orders.dart';
 import '../../../../Home.dart';
 import '../../../../cubit/add_tofavorites_cubit.dart';
 import '../../../../cubit/counter_cubit.dart';
@@ -102,7 +103,6 @@ class CustomBottomBar extends StatelessWidget {
             if (state is NavidationInitial) {
               return MultiBlocProvider(
                 providers: [
-                  BlocProvider.value(value: context.read<FurBloc>()),
                   BlocProvider.value(value: context.read<GetAddUpDeleteBloc>()),
                 ],
                 child: Equipments(),
@@ -110,14 +110,21 @@ class CustomBottomBar extends StatelessWidget {
             }
             if (state is NavidationFav) {
               return MultiBlocProvider(providers: [
-                BlocProvider<CounterCubit>(
-                  create: (BuildContext context) => CounterCubit(),
-                ),
                 BlocProvider.value(value: context.read<AddtoHiveBloc>()),
               ], child: Favorites());
             }
             if (state is NavidationCart) {
-              return Cart();
+              return MultiBlocProvider(
+                providers: [
+                  BlocProvider<QuantityCubitCubit>(
+                    create: (context) => QuantityCubitCubit(),
+                  ),
+                  BlocProvider.value(
+                    value: context.read<AddtoHiveBloc>(),
+                  )
+                ],
+                child: Cart(),
+              );
             }
             return SizedBox();
           },

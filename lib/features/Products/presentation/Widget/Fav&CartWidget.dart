@@ -2,18 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/themes/Thems.dart';
+import '../../Domain/entities/CartProduct.dart';
 import '../../Domain/entities/Product.dart';
 import '../../data/DataProviders/LocalDB.dart';
 import '../Blocs/bloc/addto_hive_bloc.dart';
+import '../Cubit/cubit/quantity_cubit_cubit.dart';
 
 class FavAndCartWidget extends StatelessWidget {
   const FavAndCartWidget({
     super.key,
     required this.media,
-    required this.pro,
+    this.pro,
+    this.cart,
     required this.isCart,
   });
-  final Product pro;
+  final Product? pro;
+  final CartProduct? cart;
   final Size media;
   final bool isCart;
   @override
@@ -33,7 +37,7 @@ class FavAndCartWidget extends StatelessWidget {
           child: Image.network(
             height: media.height * 0.2,
             width: media.width * 0.3,
-            pro.img,
+            pro == null ? cart!.img : pro!.img,
             errorBuilder: (context, error, stackTrace) => const Icon(
               Icons.error,
               color: Colors.white,
@@ -48,7 +52,9 @@ class FavAndCartWidget extends StatelessWidget {
               child: RichText(
                 text: TextSpan(children: [
                   TextSpan(
-                    text: pro.price.toString(),
+                    text: pro == null
+                        ? cart!.totalPrice.toString()
+                        : pro!.price.toString(),
                     style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
@@ -80,7 +86,7 @@ class FavAndCartWidget extends StatelessWidget {
                       maxLines: 1,
                       text: TextSpan(children: [
                         TextSpan(
-                          text: '${pro.pName} ',
+                          text: '${pro == null ? cart!.pName : pro!.pName} ',
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
@@ -98,7 +104,7 @@ class FavAndCartWidget extends StatelessWidget {
                       maxLines: 1,
                       text: TextSpan(children: [
                         TextSpan(
-                          text: pro.brand,
+                          text: pro == null ? cart!.brand : pro!.brand,
                           style: const TextStyle(
                             color: Color.fromARGB(255, 133, 133, 133),
                             fontSize: 33,
@@ -125,7 +131,11 @@ class FavAndCartWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         InkWell(
-                          onTap: () {},
+                          onTap: () {
+                            context
+                                .read<QuantityCubitCubit>()
+                                .updateQuantityMines(cart!);
+                          },
                           child: Card(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
@@ -133,8 +143,21 @@ class FavAndCartWidget extends StatelessWidget {
                             child: const Center(child: Icon(Icons.remove)),
                           ),
                         ),
-                        Text(''),
+                        BlocBuilder<QuantityCubitCubit, int>(
+                          builder: (context, state) {
+                            return Center(
+                              child: SizedBox(
+                                  width: media.width * 0.04,
+                                  child: Text(cart!.quantity.toString())),
+                            );
+                          },
+                        ),
                         InkWell(
+                          onTap: () {
+                            context
+                                .read<QuantityCubitCubit>()
+                                .updateQuantityAdd(cart!);
+                          },
                           child: Card(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
@@ -147,8 +170,10 @@ class FavAndCartWidget extends StatelessWidget {
                   )
                 : InkWell(
                     onTap: () {
-                      context.read<AddtoHiveBloc>().add(RemoveFromLocalEvent(
-                          pro: pro, box: LocalDB.instance.getFavoritesBox()));
+                      context.read<AddtoHiveBloc>().add(
+                          RemoveFromFavoritesLocalEvent(
+                              pro: pro!,
+                              box: LocalDB.instance.getFavoritesBox()));
                       Future.delayed(const Duration(seconds: 1));
                       context.read<AddtoHiveBloc>().add(
                           GetItems(box: LocalDB.instance.getFavoritesBox()));

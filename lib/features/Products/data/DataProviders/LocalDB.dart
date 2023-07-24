@@ -1,3 +1,4 @@
+import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
 
@@ -14,7 +15,7 @@ class LocalDB {
   }
 
   Future<Box> opencartsBox() async {
-    Box box = await Hive.openBox<Product>('Carts');
+    Box box = await Hive.openBox<CartProduct>('Carts');
 
     return box;
   }
@@ -22,18 +23,40 @@ class LocalDB {
   Box getFavoritesBox() => Hive.box<Product>('Favorites');
   bool getFavoritesFavoritesStatus(dynamic id) =>
       Hive.box<Product>('Favorites').get(id) != null ? true : false;
-  Box getCartsBox() => Hive.box<Product>('Carts');
+  Box getCartsBox() => Hive.box<CartProduct>('Carts');
 
-  List<Product> getProducts(Box box) {
+  List<Product> getFavoritesProducts(Box box) {
     return box.values.toList() as List<Product>;
   }
 
-  removeProduct(Box box, Product product) async {
-    await box.delete(product.id);
+  List<CartProduct> getCartProducts(Box box) {
+    return box.values.toList() as List<CartProduct>;
+  }
+
+  removeProduct(Box box, Product? product, CartProduct? pro2) async {
+    if (product == null) {
+      print("object");
+      await box.delete(pro2!.id);
+    } else {
+      await box.delete(product!.id);
+    }
   }
 
   void addProduct(Box box, Product product) async {
-    await box.put(product.id, product);
+    if (box.name == "Carts") {
+      await box.put(
+          product.id,
+          CartProduct(
+              img: product.img,
+              pName: product.pName,
+              brand: product.brand,
+              creatorId: product.creatorId,
+              totalPrice: product.price,
+              quantity: 0,
+              type: product.type));
+    } else {
+      await box.put(product.id, product);
+    }
   }
 }
 

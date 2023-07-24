@@ -1,5 +1,5 @@
 import 'package:chakura/features/Products/presentation/Blocs/bloc/addto_hive_bloc.dart';
-import 'package:chakura/features/Products/presentation/Blocs/bloc/fur_bloc.dart';
+
 import 'package:chakura/features/Products/presentation/Widget/ProductShow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,8 +51,10 @@ class Equipments extends StatelessWidget {
                         ..add(GetElectronicProEvent()),
                       builder: (context, state) {
                         if (state is GetEleInitial) {
-                          return CircularProgressIndicator(
-                            color: Colors.white,
+                          return const Center(
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
                           );
                         }
 
@@ -88,16 +90,19 @@ class Equipments extends StatelessWidget {
                 SizedBox(
                   height: media.height * 0.48,
                   width: media.width,
-                  child: BlocBuilder<FurBloc, FurState>(
-                      bloc: context.read<FurBloc>()..add(GetFurProEvent()),
+                  child: BlocBuilder<GetAddUpDeleteBloc, GetAddUpDeleteState>(
+                      bloc: dependecy<GetAddUpDeleteBloc>()
+                        ..add(GetFurnitureProEvent()),
                       builder: (context, state) {
-                        if (state is FurInitial) {
-                          return CircularProgressIndicator(
-                            color: Colors.white,
+                        if (state is GetEleInitial) {
+                          return const Center(
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
                           );
                         }
 
-                        if (state is GetLoaded) {
+                        if (state is GetEleLoaded) {
                           return ListView.builder(
                               scrollDirection: Axis.horizontal,
                               shrinkWrap: true,
@@ -105,7 +110,7 @@ class Equipments extends StatelessWidget {
                               itemBuilder: (context, index) =>
                                   ProductShow(product: state.products[index]));
                         }
-                        if (state is GetFError) {
+                        if (state is GetError) {
                           return SizedBox(
                             child: Text(state.messege),
                           );
@@ -116,34 +121,34 @@ class Equipments extends StatelessWidget {
                 SizedBox(
                   height: media.height * 0.12,
                 ),
-                SizedBox(
-                  height: media.height * 0.48,
-                  width: media.width,
-                  child: BlocBuilder<FurBloc, FurState>(
-                      bloc: dependecy<FurBloc>()..add(GetFurProEvent()),
-                      builder: (context, state) {
-                        if (state is FurInitial) {
-                          return CircularProgressIndicator(
-                            color: Colors.white,
-                          );
-                        }
+                // SizedBox(
+                //   height: media.height * 0.48,
+                //   width: media.width,
+                //   child: BlocBuilder<FurBloc, FurState>(
+                //       bloc: dependecy<FurBloc>()..add(GetFurProEvent()),
+                //       builder: (context, state) {
+                //         if (state is FurInitial) {
+                //           return CircularProgressIndicator(
+                //             color: Colors.white,
+                //           );
+                //         }
 
-                        if (state is GetLoaded) {
-                          return ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              itemCount: state.products.length,
-                              itemBuilder: (context, index) =>
-                                  ProductShow(product: state.products[index]));
-                        }
-                        if (state is GetFError) {
-                          return SizedBox(
-                            child: Text(state.messege),
-                          );
-                        }
-                        return SizedBox();
-                      }),
-                ),
+                //         if (state is GetLoaded) {
+                //           return ListView.builder(
+                //               scrollDirection: Axis.horizontal,
+                //               shrinkWrap: true,
+                //               itemCount: state.products.length,
+                //               itemBuilder: (context, index) =>
+                //                   ProductShow(product: state.products[index]));
+                //         }
+                //         if (state is GetFError) {
+                //           return SizedBox(
+                //             child: Text(state.messege),
+                //           );
+                //         }
+                //         return SizedBox();
+                //       }),
+                // ),
                 SizedBox(
                   height: media.height * 0.12,
                 ),

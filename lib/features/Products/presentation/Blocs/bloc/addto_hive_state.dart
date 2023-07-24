@@ -17,6 +17,13 @@ class ItemsLoaded extends AddtoHiveState {
   });
 }
 
+class CartItemsLoaded extends AddtoHiveState {
+  final List<CartProduct> products;
+  CartItemsLoaded({
+    required this.products,
+  });
+}
+
 class AddtoFavorites extends AddtoHiveState {}
 
 class RemovefromLocal extends AddtoHiveState {}

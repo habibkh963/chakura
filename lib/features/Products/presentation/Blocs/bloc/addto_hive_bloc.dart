@@ -1,7 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:bloc/bloc.dart';
+import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:chakura/features/Products/Domain/usecases/DeletFromFavorites.dart';
-import 'package:chakura/features/Products/Domain/usecases/GetAllItemsUseCase.dart';
+import 'package:chakura/features/Products/Domain/usecases/GetFavoritesUsecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hive/hive.dart';
 
@@ -10,6 +11,7 @@ import 'package:chakura/features/Products/Domain/usecases/AddToFvoritesUseCases.
 import '../../../../../core/errors/failures.dart';
 import '../../../Domain/entities/Product.dart';
 import '../../../Domain/usecases/CheckstatusUsecase.dart';
+import '../../../Domain/usecases/GetCartProuductsUseCase.dart';
 import '../../../data/DataProviders/LocalDB.dart';
 
 part 'addto_hive_event.dart';
@@ -18,14 +20,24 @@ part 'addto_hive_state.dart';
 class AddtoHiveBloc extends Bloc<AddtoHiveEvent, AddtoHiveState> {
   final AddToFvoritesUseCases addToFvoritesUseCases;
   final CheckStatusUseCase checkStatusUseCase;
-  final GetAllItemsUseCase getAllItemsUseCase;
+  final GetFavoritesItemsUseCase getFavoritesItemsUseCase;
+  final GetCartsItemsUseCase getCartsItemsUseCase;
   final Remove_Product_FromLocal remove_product_fromLocal;
   bool contain = false;
+  List<CartProduct> ls = [];
+  double total = 0;
+  getTotal() {
+    ls.forEach((e) {
+      total += e.totalPrice * e.quantity;
+    });
+  }
+
   AddtoHiveBloc(
     this.addToFvoritesUseCases,
     this.checkStatusUseCase,
-    this.getAllItemsUseCase,
+    this.getFavoritesItemsUseCase,
     this.remove_product_fromLocal,
+    this.getCartsItemsUseCase,
   ) : super(AddtoHiveInitial()) {
     on<CheckEvent>((event, emit) async {
       var failureOrDone = await checkStatusUseCase(event.pro);
@@ -44,8 +56,18 @@ class AddtoHiveBloc extends Bloc<AddtoHiveEvent, AddtoHiveState> {
         emit(AddtoFavorites());
       });
     });
-    on<RemoveFromLocalEvent>((event, emit) async {
-      var failureOrDone = await remove_product_fromLocal(event.box, event.pro);
+    on<RemoveFromFavoritesLocalEvent>((event, emit) async {
+      var failureOrDone =
+          await remove_product_fromLocal(event.box, event.pro, null);
+      failureOrDone
+          .fold((l) => emit(ErrorAdd(messege: _mapFailureTomessege(l))), (r) {
+        contain = false;
+        emit(RemovefromLocal());
+      });
+    });
+    on<RemoveFromCartLocalEvent>((event, emit) async {
+      var failureOrDone =
+          await remove_product_fromLocal(event.box, null, event.pro);
       failureOrDone
           .fold((l) => emit(ErrorAdd(messege: _mapFailureTomessege(l))), (r) {
         contain = false;
@@ -54,13 +76,25 @@ class AddtoHiveBloc extends Bloc<AddtoHiveEvent, AddtoHiveState> {
     });
     on<GetItems>((event, emit) async {
       emit(AddtoHiveInitial());
-      var failureOrDone = await getAllItemsUseCase(
+      var failureOrDone = await getFavoritesItemsUseCase(
         event.box,
       );
       failureOrDone
           .fold((l) => emit(ErrorAdd(messege: _mapFailureTomessege(l))), (r) {
         contain = true;
         emit(ItemsLoaded(products: r));
+      });
+    });
+    on<GetCartItems>((event, emit) async {
+      emit(AddtoHiveInitial());
+      var failureOrDone = await getCartsItemsUseCase(
+        event.box,
+      );
+      failureOrDone
+          .fold((l) => emit(ErrorAdd(messege: _mapFailureTomessege(l))), (r) {
+        ls = r;
+        contain = true;
+        emit(CartItemsLoaded(products: r));
       });
     });
   }

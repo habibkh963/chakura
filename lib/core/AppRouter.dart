@@ -1,3 +1,6 @@
+import 'package:chakura/features/Order/presentation/Blocs/bloc/orders_bloc_bloc.dart';
+import 'package:chakura/features/Order/presentation/page/ConfirmOrder.dart';
+import 'package:chakura/features/Order/presentation/page/Orders.dart';
 import 'package:chakura/features/Products/presentation/Blocs/bloc/addto_hive_bloc.dart';
 import 'package:chakura/features/Products/presentation/Cubit/chooseTypeCubit.dart/cubit/choose_type_cubit.dart';
 import 'package:chakura/features/Products/presentation/Page/EquipmentDiatels.dart';
@@ -9,7 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../InjectionContainer.dart';
 import '../SplashScreen.dart';
 import '../bloc/splass_bloc.dart';
-import '../features/Products/presentation/Blocs/bloc/fur_bloc.dart';
+
 import '../features/Products/presentation/Blocs/bloc/get_add_up_delete_bloc.dart';
 import '../features/Products/presentation/Cubit/Navigationcubit/navidation_cubit.dart';
 import '../features/Products/presentation/Page/AddNewProduct.dart';
@@ -43,9 +46,6 @@ class AppRouter {
           settings: settings,
           builder: (context) => MultiBlocProvider(
             providers: [
-              BlocProvider(
-                create: (context) => dependecy<AddtoHiveBloc>(),
-              ),
               BlocProvider.value(value: context.read<GetAddUpDeleteBloc>())
             ],
             child: EquipmentDiatels(),
@@ -76,6 +76,26 @@ class AppRouter {
             child: CustomBottomBar(),
           ),
         );
+      case '/Order':
+        return MaterialPageRoute(
+          builder: (context) => MultiBlocProvider(
+            providers: [
+              BlocProvider<OrdersBloc>(
+                create: (context) => dependecy<OrdersBloc>(),
+              ),
+            ],
+            child: Order(),
+          ),
+        );
+      case '/ConfirmOrder':
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => BlocProvider<OrdersBloc>(
+            create: (context) => dependecy<OrdersBloc>(),
+            child: ConfirmOrder(),
+          ),
+        );
+
       default:
         return MaterialPageRoute(
           settings: settings,

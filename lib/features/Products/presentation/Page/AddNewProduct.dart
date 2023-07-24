@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../Cubit/chooseTypeCubit.dart/cubit/choose_type_cubit.dart';
+import '../Widget/Custombutton.dart';
 import '../Widget/Custominput.dart';
 
 class AddProductScreen extends StatelessWidget {
@@ -14,7 +15,8 @@ class AddProductScreen extends StatelessWidget {
   TextEditingController descriptionController = TextEditingController();
   TextEditingController priceController = TextEditingController();
   TextEditingController brandController = TextEditingController();
-
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  String imgurl = '';
   @override
   Widget build(BuildContext context) {
     Size media = MediaQuery.sizeOf(context);
@@ -30,37 +32,68 @@ class AddProductScreen extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-          child: BlocListener<GetAddUpDeleteBloc, GetAddUpDeleteState>(
-        listener: (context, state) {
-          if (state is AddUpDeleteMessegeState) {
-            Scaffold.of(context).showBottomSheet((context) => Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.all(5),
-                  color: Colors.green,
-                  child: const Text(
-                    'Done',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ));
-          } else {
-            Scaffold.of(context).showBottomSheet((context) => Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.all(5),
-                  color: Colors.red,
-                  child: const Text(
-                    'Failed',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ));
-          }
-        },
+          child: Form(
+        key: formKey,
         child: Column(
           children: [
-            // CustomButtom(
-            //   productController: productControllor,
-            //   show: false,
-            //   msg: "Add Image :",
-            // ),
+            StatefulBuilder(builder: (context, setState) {
+              return Row(
+                children: [
+                  Expanded(
+                      child: CircleAvatar(
+                    backgroundImage: NetworkImage(
+                      imgurl,
+                    ),
+                    radius: 60,
+                    onBackgroundImageError: (exception, stackTrace) =>
+                        const Center(
+                            child: Icon(
+                      Icons.error,
+                      color: Colors.amber,
+                    )),
+                    backgroundColor: Colors.white,
+                  )),
+                  Expanded(
+                    flex: 2,
+                    child: SizedBox(
+                      height: media.height * 0.061,
+                      child: TextFormField(
+                        validator: (value) {
+                          if (value!.length < 2) {
+                            return "too short input";
+                          }
+
+                          return null;
+                        },
+                        onChanged: (value) {
+                          imgurl = value;
+                          print(value);
+                          print("###########");
+                          print(imgurl);
+                          setState(
+                            () {},
+                          );
+                        },
+                        style: TextStyle(color: Colors.white),
+                        textAlign: TextAlign.start,
+                        textAlignVertical: TextAlignVertical.center,
+                        decoration: const InputDecoration(
+                          hintStyle: TextStyle(color: Colors.white),
+                          hintText: "Image Url",
+                          alignLabelWithHint: true,
+                          focusedBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.white)),
+                          disabledBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.white)),
+                          enabledBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.white10)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }),
             Expanded(
               flex: 5,
               child: Padding(
@@ -145,35 +178,43 @@ class AddProductScreen extends StatelessWidget {
                       height: media.height * 0.01,
                     ),
 
-                    InkWell(
-                      onTap: () async {
-                        context.read<GetAddUpDeleteBloc>().add(AddProductEvent(
-                            pro: Product(
-                                img:
-                                    'https://img.freepik.com/free-photo/tv-with-wide-screen_144627-12166.jpg?w=740&t=st=1688301109~exp=1688301709~hmac=e2fa8ea6b35329d5e4e71cf64fd422fbfbd507d7de0cd123a541eeb3a1df0e8b',
-                                pName: nameController.text,
-                                brand: brandController.text,
-                                creatorId: '44',
-                                description: descriptionController.text,
-                                price: double.parse("5.6"),
-                                rate: 4.5,
-                                type: context.read<ChooseTypeCubit>().state)));
-                      },
-                      child: Container(
-                          margin: const EdgeInsets.symmetric(vertical: 30),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(15)),
-                          width: media.width * 0.4,
-                          height: media.width * 0.12,
-                          child: Text(
-                            "Send",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge!
-                                .copyWith(color: ColorTheme.main, fontSize: 30),
-                          )),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 30),
+                      child: InkWell(
+                        onTap: () async {
+                          if (formKey.currentState!.validate()) {
+                            context.read<GetAddUpDeleteBloc>().add(AddProductEvent(
+                                pro: Product(
+                                    img: imgurl == ''
+                                        ? 'https://img.freepik.com/free-photo/tv-with-wide-screen_144627-12166.jpg?w=740&t=st=1688301109~exp=1688301709~hmac=e2fa8ea6b35329d5e4e71cf64fd422fbfbd507d7de0cd123a541eeb3a1df0e8b'
+                                        : imgurl,
+                                    pName: nameController.text,
+                                    brand: brandController.text,
+                                    creatorId: '44',
+                                    description: descriptionController.text,
+                                    price: double.parse(priceController.text),
+                                    rate: 4.5,
+                                    type: context
+                                        .read<ChooseTypeCubit>()
+                                        .state)));
+                          }
+                        },
+                        child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(15)),
+                            width: media.width * 0.4,
+                            height: media.width * 0.12,
+                            child: Text(
+                              "Send",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge!
+                                  .copyWith(
+                                      color: ColorTheme.main, fontSize: 30),
+                            )),
+                      ),
                     )
                   ]),
                 ),

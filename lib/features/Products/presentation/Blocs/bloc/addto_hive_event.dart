@@ -22,10 +22,19 @@ class AddtofavoritesEvent extends AddtoHiveEvent {
   });
 }
 
-class RemoveFromLocalEvent extends AddtoHiveEvent {
+class RemoveFromFavoritesLocalEvent extends AddtoHiveEvent {
   final Product pro;
   final Box box;
-  RemoveFromLocalEvent({
+  RemoveFromFavoritesLocalEvent({
+    required this.pro,
+    required this.box,
+  });
+}
+
+class RemoveFromCartLocalEvent extends AddtoHiveEvent {
+  final CartProduct pro;
+  final Box box;
+  RemoveFromCartLocalEvent({
     required this.pro,
     required this.box,
   });
@@ -38,19 +47,17 @@ class GetItems extends AddtoHiveEvent {
   });
 }
 
-class AddtoCartEvent extends AddtoHiveEvent {
-  final Product pro;
+class GetCartItems extends AddtoHiveEvent {
   final Box box;
-  AddtoCartEvent({
-    required this.pro,
+  GetCartItems({
     required this.box,
   });
 }
 
-class RemoveFromCartEvent extends AddtoHiveEvent {
+class AddtoCartEvent extends AddtoHiveEvent {
   final Product pro;
   final Box box;
-  RemoveFromCartEvent({
+  AddtoCartEvent({
     required this.pro,
     required this.box,
   });

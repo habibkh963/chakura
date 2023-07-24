@@ -43,7 +43,7 @@ dependencies:
   animated_text_kit:
   flutter_svg:
   sidebarx: 
-  awesome_snackbar_content: 
+  awesome_snackbar_content: ^0.1.3 
   dartz:
   equatable: 
   internet_connection_checker: 
@@ -51,6 +51,9 @@ dependencies:
   hive:
   hive_flutter:
   get_it:
+
+  image_picker:
+
   
 
 dev_dependencies:

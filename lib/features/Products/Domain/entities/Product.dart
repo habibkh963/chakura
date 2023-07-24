@@ -22,6 +22,20 @@ class Product extends HiveObject {
   final String type;
   @HiveField(8)
   final String img;
+  // i used copy because i cant store the same instanc in to diffrent box
+  Product get copy {
+    Product copy = Product(
+        img: this.img,
+        pName: this.pName,
+        brand: this.brand,
+        creatorId: this.creatorId,
+        description: this.description,
+        price: this.price,
+        rate: this.rate,
+        type: this.type,
+        id: this.id);
+    return copy;
+  }
 
   Product(
       {this.id,
@@ -33,9 +47,4 @@ class Product extends HiveObject {
       required this.price,
       required this.rate,
       required this.type});
-
-  @override
-  // TODO: implement props
-  List<Object?> get props =>
-      [id, pName, brand, creatorId, description, price, rate, type];
 }

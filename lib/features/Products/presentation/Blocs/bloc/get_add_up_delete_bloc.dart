@@ -5,6 +5,7 @@ import '../../../Domain/entities/Product.dart';
 import '../../../Domain/usecases/AddNewProductsUSecase.dart';
 import '../../../Domain/usecases/GetAllproductUseCase.dart';
 
+import '../../../Domain/usecases/GetfurProducts.dart';
 import '../../../Domain/usecases/UpdateProductUseCase.dart';
 
 part 'get_add_up_delete_event.dart';
@@ -13,16 +14,24 @@ part 'get_add_up_delete_state.dart';
 class GetAddUpDeleteBloc
     extends Bloc<GetAddUpDeleteEvent, GetAddUpDeleteState> {
   final GetElectronicsProductUseCase getAllproductUseCase;
+  final GetfurProductUseCase getfurProductUseCase;
   final UpdateProductUseCase updateProductUseCase;
   final AddNewProductsUSecase addNewProductsUSecase;
   GetAddUpDeleteBloc(
-      {required this.addNewProductsUSecase,
+      {required this.getfurProductUseCase,
+      required this.addNewProductsUSecase,
       required this.getAllproductUseCase,
       required this.updateProductUseCase})
       : super(GetEleInitial()) {
     on<GetElectronicProEvent>((event, emit) async {
       emit(GetEleInitial());
       var products = await getAllproductUseCase();
+      products.fold((l) => emit(GetError(messege: _mapFailureTomessege(l))),
+          (r) => emit(GetEleLoaded(products: r)));
+    });
+    on<GetFurnitureProEvent>((event, emit) async {
+      emit(GetEleInitial());
+      var products = await getfurProductUseCase();
       products.fold((l) => emit(GetError(messege: _mapFailureTomessege(l))),
           (r) => emit(GetEleLoaded(products: r)));
     });
@@ -37,7 +46,7 @@ class GetAddUpDeleteBloc
     });
     on<AddProductEvent>((event, emit) async {
       var failureOrDone = await addNewProductsUSecase(event.pro);
-      if (isClosed) return;
+      print('a');
       failureOrDone.fold((l) {
         print(l);
         return emit(
