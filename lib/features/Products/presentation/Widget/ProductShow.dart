@@ -1,5 +1,6 @@
 import 'package:chakura/features/Products/Domain/entities/Product.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../core/themes/Thems.dart';
@@ -18,7 +19,7 @@ class ProductShow extends StatelessWidget {
       },
       child: Container(
         height: media.height * 0.38,
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
         width: media.width * 0.55,
         child: Card(
             color: ColorTheme.mainLight.withOpacity(0.7),
@@ -41,15 +42,15 @@ class ProductShow extends StatelessWidget {
                             style: TextStyle(
                               color: Colors.grey.withOpacity(0.5),
                               fontWeight: FontWeight.w600,
-                              fontSize: 45,
+                              fontSize: 35.sp,
                             ),
                           ),
                         ),
                       ),
                     ),
                     Positioned(
-                        top: -23,
-                        left: 90,
+                        top: -23.w,
+                        left: 90.w,
                         child: Image.network(
                             errorBuilder: (context, error, stackTrace) =>
                                 const Icon(
@@ -72,10 +73,10 @@ class ProductShow extends StatelessWidget {
                       Text(
                         product.pName.toString(),
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
-                          fontSize: 20,
+                          fontSize: 23.sp,
                         ),
                       ),
                       Text(
@@ -84,14 +85,14 @@ class ProductShow extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.grey.withOpacity(0.5),
                           fontWeight: FontWeight.w600,
-                          fontSize: 15,
+                          fontSize: 15.sp,
                         ),
                       ),
                     ],
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  padding: EdgeInsets.symmetric(horizontal: 10.0.w),
                   child: SizedBox(
                     width: media.width * 0.55,
                     child: Row(
@@ -101,10 +102,10 @@ class ProductShow extends StatelessWidget {
                         Expanded(
                           child: Text(
                             '${product.price}\$',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
-                              fontSize: 18,
+                              fontSize: 18.sp,
                             ),
                           ),
                         ),
@@ -112,19 +113,19 @@ class ProductShow extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              const FaIcon(
+                              FaIcon(
                                 Icons.star,
-                                size: 22,
+                                size: 24.sp,
                                 color: Colors.amber,
                               ),
                               SizedBox(
                                 width: media.width * 0.12,
                                 child: Text(
                                   '${product.rate}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: Colors.amber,
                                     fontWeight: FontWeight.w600,
-                                    fontSize: 15,
+                                    fontSize: 18.sp,
                                   ),
                                 ),
                               )

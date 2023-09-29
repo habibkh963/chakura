@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/Thems.dart';
 import '../../Domain/entities/CartProduct.dart';
@@ -26,10 +27,10 @@ class FavAndCartWidget extends StatelessWidget {
       width: media.width * 0.9,
       height: media.height * 0.18,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(10.r),
         color: ColorTheme.mainLight.withOpacity(0.7),
       ),
-      margin: const EdgeInsets.all(10),
+      margin: EdgeInsets.all(10.w),
       child: Stack(clipBehavior: Clip.none, children: [
         Positioned(
           top: -media.height * 0.017,
@@ -45,9 +46,9 @@ class FavAndCartWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-            width: media.width * 0.2,
-            top: media.height * 0.026,
-            right: media.width * 0.06,
+            width: 50.w,
+            top: 15.w,
+            right: 20.w,
             child: FittedBox(
               child: RichText(
                 text: TextSpan(children: [
@@ -55,18 +56,18 @@ class FavAndCartWidget extends StatelessWidget {
                     text: pro == null
                         ? cart!.totalPrice.toString()
                         : pro!.price.toString(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
-                      fontSize: 18,
+                      fontSize: 18.sp,
                     ),
                   ),
-                  const TextSpan(
+                  TextSpan(
                     text: ' \$',
                     style: TextStyle(
                       color: Color.fromARGB(255, 3, 173, 26),
                       fontWeight: FontWeight.w600,
-                      fontSize: 18,
+                      fontSize: 18.sp,
                     ),
                   ),
                 ]),
@@ -87,10 +88,10 @@ class FavAndCartWidget extends StatelessWidget {
                       text: TextSpan(children: [
                         TextSpan(
                           text: '${pro == null ? cart!.pName : pro!.pName} ',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
-                            fontSize: 10,
+                            fontSize: 10.sp,
                           ),
                         ),
                       ]),
@@ -105,9 +106,9 @@ class FavAndCartWidget extends StatelessWidget {
                       text: TextSpan(children: [
                         TextSpan(
                           text: pro == null ? cart!.brand : pro!.brand,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Color.fromARGB(255, 133, 133, 133),
-                            fontSize: 33,
+                            fontSize: 33.sp,
                           ),
                         )
                       ]),
@@ -118,14 +119,14 @@ class FavAndCartWidget extends StatelessWidget {
             )),
         Positioned(
             top: isCart ? media.height * 0.1 : media.height * 0.08,
-            right: isCart ? media.width * 0.08 : media.width * 0.1,
+            right: isCart ? media.width * 0.05 : media.width * 0.1,
             child: isCart
                 ? Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(15.r),
                       color: ColorTheme.mainOpa.withOpacity(0.3),
                     ),
-                    width: media.width * 0.2,
+                    width: 90.w,
                     height: media.height * 0.05,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -139,16 +140,26 @@ class FavAndCartWidget extends StatelessWidget {
                           child: Card(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
-                            child: const Center(child: Icon(Icons.remove)),
+                                borderRadius: BorderRadius.circular(20.r)),
+                            child: Center(
+                                child: Icon(
+                              Icons.remove,
+                              size: 30.sp,
+                            )),
                           ),
                         ),
                         BlocBuilder<QuantityCubitCubit, int>(
                           builder: (context, state) {
                             return Center(
                               child: SizedBox(
-                                  width: media.width * 0.04,
-                                  child: Text(cart!.quantity.toString())),
+                                  width: 10.w,
+                                  child: Text(
+                                    cart!.quantity.toString(),
+                                    style: TextStyle(
+                                        fontSize: 15.sp,
+                                        color: Colors.grey,
+                                        fontWeight: FontWeight.bold),
+                                  )),
                             );
                           },
                         ),
@@ -161,8 +172,12 @@ class FavAndCartWidget extends StatelessWidget {
                           child: Card(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15)),
-                            child: const Center(child: Icon(Icons.add)),
+                                borderRadius: BorderRadius.circular(15.r)),
+                            child: Center(
+                                child: Icon(
+                              Icons.add,
+                              size: 30.sp,
+                            )),
                           ),
                         )
                       ],
@@ -183,7 +198,7 @@ class FavAndCartWidget extends StatelessWidget {
                       backgroundColor: Colors.white,
                       child: Icon(
                         Icons.delete_outline_outlined,
-                        size: 35,
+                        size: 25.sp,
                         color: Colors.red.shade800,
                       ),
                     ),

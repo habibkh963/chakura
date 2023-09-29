@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:chakura/InjectionContainer.dart';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/Constants.dart';
 import '../../../../core/errors/Exception.dart';
@@ -11,12 +13,14 @@ import '../../Domain/entities/Orders.dart';
 import '../model/OrdersModel.dart';
 
 class OrderRemoteDataSourceImplemintation {
+  String uID = dependecy<SharedPreferences>().getString('userId')!;
   Future<Unit?> add_Order(Orders order) async {
     var body = jsonEncode({
       "fullName": order.fullName,
       "address": order.address,
       "phoneNumber": order.phoneNumber,
       "total": order.total,
+      "creatorId": uID,
       "products": order.products,
     });
 
@@ -31,7 +35,8 @@ class OrderRemoteDataSourceImplemintation {
 
   Future<List<Orders>> getOrders() async {
     try {
-      var response = await http.get(Uri.parse(baseUrl + "/Orders.json"));
+      var response = await http.get(Uri.parse(
+          baseUrl + '/Orders.json?orderBy="creatorId"&equalTo="$uID"'));
       print(response.body);
       List<Orders> orders = [];
       (json.decode(response.body) as Map<String, dynamic>)?.forEach(

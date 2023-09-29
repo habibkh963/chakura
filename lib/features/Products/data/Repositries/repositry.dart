@@ -43,12 +43,23 @@ class ProductRepositryImpl implements ProductsRepositry {
   // ignore: non_constant_identifier_names
   @override
   Future<Either<Failure, Unit>> add_Product(Product pro) async {
-    print("object");
     if (await networkInfo.isConnected) {
       try {
-        print("object2");
-
         await remoteDataSource.add_Product(pro);
+        return Right(unit);
+      } on ServiceException {
+        return Left(ServicesFailure());
+      }
+    } else {
+      return Left(OffLineFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> delete_product(String? id) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await remoteDataSource.delete_Product(id!);
         return Right(unit);
       } on ServiceException {
         return Left(ServicesFailure());
@@ -57,15 +68,22 @@ class ProductRepositryImpl implements ProductsRepositry {
       // if i had a local data i need to try get products if null throw error
       return Left(OffLineFailure());
     }
-  }
-
-  @override
-  Future<Either<Failure, Unit>> delete_product(String? id) {
     return _getMesseg(() => remoteDataSource.delete_Product(id!));
   }
 
   @override
-  Future<Either<Failure, Unit>> updateProduct(Product? pro) {
+  Future<Either<Failure, Unit>> updateProduct(Product? pro) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await remoteDataSource.update_Product(pro!);
+        return Right(unit);
+      } on ServiceException {
+        return Left(ServicesFailure());
+      }
+    } else {
+      // if i had a local data i need to try get products if null throw error
+      return Left(OffLineFailure());
+    }
     return _getMesseg(() => remoteDataSource.update_Product(pro!));
   }
 
@@ -182,5 +200,16 @@ class ProductRepositryImpl implements ProductsRepositry {
     } on ServiceException {
       return Left(ServicesFailure());
     }
+  }
+
+  @override
+  Future<Either<Failure, List<Product>>> get_User_products() async {
+    try {
+      final userProducts = await remoteDataSource.get_User_Product();
+      return Right(userProducts);
+    } on ServiceException {
+      return Left(ServicesFailure());
+    }
+    throw UnimplementedError();
   }
 }

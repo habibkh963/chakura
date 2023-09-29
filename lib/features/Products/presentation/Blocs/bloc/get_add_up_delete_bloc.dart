@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
+import 'package:chakura/features/Products/Domain/usecases/GetUserProductsUseCase.dart';
 import 'package:equatable/equatable.dart';
 import '../../../../../core/errors/failures.dart';
 import '../../../Domain/entities/Product.dart';
 import '../../../Domain/usecases/AddNewProductsUSecase.dart';
+import '../../../Domain/usecases/DeleteProductUseCase.dart';
 import '../../../Domain/usecases/GetAllproductUseCase.dart';
 
 import '../../../Domain/usecases/GetfurProducts.dart';
@@ -17,8 +19,12 @@ class GetAddUpDeleteBloc
   final GetfurProductUseCase getfurProductUseCase;
   final UpdateProductUseCase updateProductUseCase;
   final AddNewProductsUSecase addNewProductsUSecase;
+  final GetUserProductsUseCase getUserProducts;
+  final DeleteProductUseCase deleteProductUseCase;
   GetAddUpDeleteBloc(
-      {required this.getfurProductUseCase,
+      {required this.deleteProductUseCase,
+      required this.getUserProducts,
+      required this.getfurProductUseCase,
       required this.addNewProductsUSecase,
       required this.getAllproductUseCase,
       required this.updateProductUseCase})
@@ -35,10 +41,24 @@ class GetAddUpDeleteBloc
       products.fold((l) => emit(GetError(messege: _mapFailureTomessege(l))),
           (r) => emit(GetEleLoaded(products: r)));
     });
+    on<DeleteEvent>((event, emit) async {
+      emit(GetEleInitial());
+      var products = await deleteProductUseCase(event.id);
+      print(products);
+      products.fold((l) => emit(GetError(messege: _mapFailureTomessege(l))),
+          (r) => emit(AddUpDeleteMessegeState(messege: "Done")));
+    });
+    on<GetUserProducts>((event, emit) async {
+      emit(GetEleInitial());
+      var userProducts = await getUserProducts();
+      print(userProducts);
+      userProducts.fold((l) => emit(GetError(messege: _mapFailureTomessege(l))),
+          (r) => emit(GetEleLoaded(products: r)));
+    });
     on<UpdateEvent>((event, emit) async {
       emit(AddUpDeleteInitial());
       var failureOrDone = await updateProductUseCase(event.pro);
-      if (isClosed) return;
+
       failureOrDone.fold(
           (l) => emit(
               AddUpDeleteErrorMessegeState(messege: _mapFailureTomessege(l))),
@@ -46,9 +66,8 @@ class GetAddUpDeleteBloc
     });
     on<AddProductEvent>((event, emit) async {
       var failureOrDone = await addNewProductsUSecase(event.pro);
-      print('a');
+      emit(AddUpDeleteInitial());
       failureOrDone.fold((l) {
-        print(l);
         return emit(
             AddUpDeleteErrorMessegeState(messege: _mapFailureTomessege(l)));
       }, (r) => emit(AddUpDeleteMessegeState(messege: "Add Done")));
@@ -61,7 +80,7 @@ class GetAddUpDeleteBloc
       case DataSourceFailure:
         return '';
       case OffLineFailure:
-        return '';
+        return 'please Check your connection';
       default:
         return "UnEcpected Error";
     }

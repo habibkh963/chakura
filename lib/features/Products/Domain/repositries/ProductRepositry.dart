@@ -7,6 +7,7 @@ import '../entities/Product.dart';
 import '../entities/loyaltyOffers.dart';
 
 abstract class ProductsRepositry {
+  Future<Either<Failure, List<Product>>> get_User_products();
   Future<Either<Failure, List<Product>>> get_electronics_products();
   Future<Either<Failure, List<Product>>> get_Games_products();
   Future<Either<Failure, List<Product>>> get_fur_products();

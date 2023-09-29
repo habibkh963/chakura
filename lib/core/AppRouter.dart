@@ -5,19 +5,25 @@ import 'package:chakura/features/Products/presentation/Blocs/bloc/addto_hive_blo
 import 'package:chakura/features/Products/presentation/Cubit/chooseTypeCubit.dart/cubit/choose_type_cubit.dart';
 import 'package:chakura/features/Products/presentation/Page/EquipmentDiatels.dart';
 import 'package:chakura/features/Products/presentation/Page/Equipments.dart';
+import 'package:chakura/features/Products/presentation/Page/MyProducts.dart';
+import 'package:chakura/features/Profile/presintation/Screen/Profile.dart';
+import 'package:chakura/features/Profile/presintation/bloc/user_profile_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../InjectionContainer.dart';
 import '../SplashScreen.dart';
 
-import '../features/GetIn/bloc/splass_bloc.dart';
+import '../features/GetIn/presentaion/bloc/splass_bloc.dart';
+import '../features/GetIn/presentaion/cubit/update_avatar_cubit.dart';
+import '../features/GetIn/presentaion/views/AddUserInfo.dart';
 import '../features/Products/presentation/Blocs/bloc/get_add_up_delete_bloc.dart';
 import '../features/Products/presentation/Cubit/Navigationcubit/navidation_cubit.dart';
 import '../features/Products/presentation/Page/AddNewProduct.dart';
 import '../features/Products/presentation/Widget/CustombottomBar.dart';
-import '../features/GetIn/Login.dart';
+import '../features/GetIn/presentaion/views/Login.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
@@ -29,17 +35,39 @@ class AppRouter {
                 create: (context) => SplassBloc()..add(const SplashEvent()),
                 child: BlocListener<SplassBloc, SplassState>(
                     listener: (context, state) {
-                      state is NavigateState
-                          ? Navigator.of(context).pushReplacementNamed(
-                              LoginScreen.routeName,
-                            )
-                          : null;
+                      if (state is NavigateState) {
+                        if (dependecy<SharedPreferences>()
+                                .getString("userId") !=
+                            null) {
+                          Navigator.of(context).pushReplacementNamed(
+                            CustomBottomBar.routeName,
+                          );
+                        } else {
+                          Navigator.of(context).pushReplacementNamed(
+                            LoginScreen.routeName,
+                          );
+                        }
+                      }
+                      ;
                     },
                     child: const SplashScreen())));
       case '/login':
         return MaterialPageRoute(
           settings: settings,
           builder: (context) => LoginScreen(),
+        );
+      case '/AddUserinfo':
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => BlocProvider<UpdateAvatarCubit>(
+            create: (context) => UpdateAvatarCubit(),
+            child: AdduserInfo(),
+          ),
+        );
+      case '/myProducts':
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => MyProducts(),
         );
       case '/equiomentDeteils':
         return MaterialPageRoute(
@@ -59,7 +87,10 @@ class AppRouter {
               BlocProvider.value(value: context.read<GetAddUpDeleteBloc>()),
               BlocProvider(create: (_) => dependecy<ChooseTypeCubit>())
             ],
-            child: AddProductScreen(),
+            child: AddProductScreen(
+              title: "Add Product",
+              value: null,
+            ),
           ),
         );
       case '/landing':
@@ -95,7 +126,14 @@ class AppRouter {
             child: ConfirmOrder(),
           ),
         );
-
+      case '/profileScreen':
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => BlocProvider<UserProfileBloc>(
+            create: (context) => dependecy<UserProfileBloc>(),
+            child: ProfileScreen(),
+          ),
+        );
       default:
         return MaterialPageRoute(
           settings: settings,

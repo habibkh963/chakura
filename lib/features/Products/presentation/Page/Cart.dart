@@ -1,10 +1,12 @@
+import 'package:chakura/core/themes/Thems.dart';
 import 'package:chakura/features/Order/presentation/page/ConfirmOrder.dart';
 import 'package:chakura/features/Order/presentation/page/Orders.dart';
 import 'package:chakura/features/Products/Domain/entities/CartProduct.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../GetIn/cubit/counter_cubit.dart';
+import '../../../GetIn/presentaion/cubit/counter_cubit.dart';
 
 import '../../data/DataProviders/LocalDB.dart';
 import '../Blocs/bloc/addto_hive_bloc.dart';
@@ -19,6 +21,7 @@ class Cart extends StatelessWidget {
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
       floatingActionButton: FloatingActionButton(
+        backgroundColor: ColorTheme.secondary,
         onPressed: () {
           context.read<AddtoHiveBloc>().getTotal();
           double total = context.read<AddtoHiveBloc>().total;
@@ -28,7 +31,10 @@ class Cart extends StatelessWidget {
             'total': total
           });
         },
-        child: Icon(Icons.abc),
+        child: const Icon(
+          Icons.confirmation_number_outlined,
+          color: Colors.white,
+        ),
       ),
       body: SafeArea(
           child: Column(
@@ -41,7 +47,7 @@ class Cart extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyText1!.copyWith(
                     fontFamily: 'Poppins',
                     color: Colors.white,
-                    fontSize: 30,
+                    fontSize: 30.sp,
                     fontWeight: FontWeight.w300,
                   ),
             ),

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../core/themes/Thems.dart';
-import '../features/GetIn/cubit/categuries_cubit_cubit.dart';
+import '../features/GetIn/presentaion/cubit/categuries_cubit_cubit.dart';
 
 CateguriesCubitCubit cat = CateguriesCubitCubit();
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomInput extends StatelessWidget {
   const CustomInput({
@@ -36,9 +37,10 @@ class CustomInput extends StatelessWidget {
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))
               ]
             : [],
+        keyboardType: number ? TextInputType.number : null,
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
-          hintStyle: const TextStyle(color: Colors.white),
+          hintStyle: TextStyle(color: Colors.white, fontSize: 18.sp),
           hintText: hint,
           alignLabelWithHint: true,
           focusedBorder: const UnderlineInputBorder(

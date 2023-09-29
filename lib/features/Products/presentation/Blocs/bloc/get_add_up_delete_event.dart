@@ -52,3 +52,10 @@ class DeleteEvent extends GetAddUpDeleteEvent {
   @override
   List<Object> get props => [id];
 }
+
+class GetUserProducts extends GetAddUpDeleteEvent {
+  const GetUserProducts();
+
+  @override
+  List<Object> get props => [];
+}

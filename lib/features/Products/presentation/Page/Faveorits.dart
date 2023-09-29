@@ -8,10 +8,11 @@ import 'package:flutter/src/widgets/framework.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../GetIn/cubit/add_tofavorites_cubit.dart';
-import '../../../GetIn/cubit/counter_cubit.dart';
+import '../../../GetIn/presentaion/cubit/add_tofavorites_cubit.dart';
+import '../../../GetIn/presentaion/cubit/counter_cubit.dart';
 import '../../../../main.dart';
 import '../../../../core/themes/Thems.dart';
 import '../Widget/Fav&CartWidget.dart';
@@ -42,8 +43,8 @@ class _FavoritesState extends State<Favorites> {
               style: Theme.of(context).textTheme.bodyText1!.copyWith(
                     fontFamily: 'Poppins',
                     color: Colors.white,
-                    fontSize: 30,
-                    fontWeight: FontWeight.w300,
+                    fontSize: 30.sp,
+                    fontWeight: FontWeight.w400,
                   ),
             ),
           ),

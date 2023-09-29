@@ -5,10 +5,12 @@ class Orders extends Equatable {
   final String fullName;
   final String address;
   final String phoneNumber;
-  final List<Map<String, dynamic>> products;
+  final dynamic products;
   final double total;
   final String? id;
+  final String? status;
   Orders({
+    required this.status,
     this.id,
     required this.fullName,
     required this.address,

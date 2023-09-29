@@ -14,14 +14,18 @@ part 'orders_bloc_state.dart';
 class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
   final AddOrderUsecase addOrderUsecase;
   final GetOrdersUseCase ordersUseCase;
+  bool initialLoading = false;
   OrdersBloc(this.addOrderUsecase, this.ordersUseCase)
       : super(OrdersInitial()) {
     on<AddOrderEvent>((event, emit) async {
+      initialLoading = true;
       emit(OrdersInitial());
       var doneORFailed = await addOrderUsecase(event.order);
       doneORFailed!.fold((l) {
+        initialLoading = false;
         emit(OrderAddFailed(msg: _mapFailureTomessege(l!)));
       }, (r) {
+        initialLoading = false;
         emit(OrderAdded(msg: "Your Order Added Successfully"));
       });
     });

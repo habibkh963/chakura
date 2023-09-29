@@ -1,10 +1,16 @@
+import 'package:chakura/features/GetIn/presentaion/views/Login.dart';
+import 'package:chakura/features/Products/presentation/Page/MyProducts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:sidebarx/sidebarx.dart';
 
+import '../InjectionContainer.dart';
 import '../core/themes/Thems.dart';
 import '../features/Order/presentation/page/Orders.dart';
 import '../features/Products/presentation/Page/AddNewProduct.dart';
+import '../features/Profile/presintation/Screen/Profile.dart';
 
 class SideBarXWidget extends StatelessWidget {
   const SideBarXWidget({
@@ -17,6 +23,20 @@ class SideBarXWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SidebarX(
+      headerDivider: Divider(
+        endIndent: 20.w,
+        indent: 20.w,
+        color: Colors.grey,
+      ),
+      footerBuilder: (context, extended) => IconButton(
+          onPressed: () {
+            dependecy<SharedPreferences>().clear();
+            Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
+          },
+          icon: const Icon(
+            Icons.login_sharp,
+            color: Colors.white,
+          )),
       controller: _controller,
       theme: SidebarXTheme(
         margin: const EdgeInsets.all(10),
@@ -71,10 +91,11 @@ class SideBarXWidget extends StatelessWidget {
       ),
       headerBuilder: (context, extended) {
         return SizedBox(
-          height: 100,
+          height: 200,
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Image.asset('assets/old_man.png'),
+            padding: EdgeInsets.all(16.0),
+            child: Image.asset(
+                'assets/${dependecy<SharedPreferences>().getString('img') ?? 'batman.png'}'),
           ),
         );
       },
@@ -82,7 +103,7 @@ class SideBarXWidget extends StatelessWidget {
         SidebarXItem(
           icon: Icons.category_rounded,
           label: 'My Prouducts',
-          onTap: () {},
+          onTap: () => Navigator.of(context).pushNamed(MyProducts.routeName),
         ),
         SidebarXItem(
           icon: Icons.add_circle_outline_rounded,
@@ -95,16 +116,11 @@ class SideBarXWidget extends StatelessWidget {
           label: 'My Orders',
           onTap: () => Navigator.of(context).pushNamed(Order.routeName),
         ),
-        const SidebarXItem(
-          icon: Icons.loyalty,
-          label: 'loyalyty Offers',
-        ),
-        const SidebarXItem(
-          icon: Icons.point_of_sale_sharp,
-          label: 'offers',
-        ),
-        const SidebarXItem(
+        SidebarXItem(
           icon: Icons.people,
+          onTap: () {
+            Navigator.of(context).pushNamed(ProfileScreen.routeName);
+          },
           label: 'My Profile',
         ),
       ],

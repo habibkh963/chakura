@@ -93,6 +93,7 @@ class AddtoHiveBloc extends Bloc<AddtoHiveEvent, AddtoHiveState> {
       failureOrDone
           .fold((l) => emit(ErrorAdd(messege: _mapFailureTomessege(l))), (r) {
         ls = r;
+        print(ls);
         contain = true;
         emit(CartItemsLoaded(products: r));
       });
