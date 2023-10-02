@@ -117,8 +117,14 @@ class Equipments extends StatelessWidget {
                                     product: state.products[index]));
                           }
                           if (state is GetError) {
-                            return SizedBox(
-                              child: Text(state.messege),
+                            return Center(
+                              child: Text(
+                                state.messege,
+                                style: textStyle(
+                                    size: 20.sp,
+                                    color: Colors.white,
+                                    weight: FontWeight.bold),
+                              ),
                             );
                           }
                           return SizedBox();

@@ -51,7 +51,7 @@ class AppRouter {
                       ;
                     },
                     child: const SplashScreen())));
-      case '/login':
+      case '/logins':
         return MaterialPageRoute(
           settings: settings,
           builder: (context) => LoginScreen(),

@@ -55,7 +55,12 @@ class _AddProductScreenState extends State<AddProductScreen> {
       appBar: AppBar(
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        leading: IconButton(
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Colors.white,
+            ),
+            onPressed: () => Navigator.pop(context)),
         backgroundColor: Colors.transparent,
         title: Text(
           widget.title!,
@@ -182,7 +187,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       //   title: "id",
                       // ),
                       SizedBox(
-                        height: media.height * 0.01,
+                        height: 20.w,
                       ),
                       CustomInput(
                         number: false,
@@ -191,7 +196,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         title: "name",
                       ),
                       SizedBox(
-                        height: media.height * 0.01,
+                        height: 20.w,
                       ),
                       CustomInput(
                         number: false,
@@ -200,7 +205,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         title: "description",
                       ),
                       SizedBox(
-                        height: media.height * 0.01,
+                        height: 20.w,
                       ),
                       CustomInput(
                         number: false,
@@ -209,7 +214,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         title: "brand",
                       ),
                       SizedBox(
-                        height: media.height * 0.01,
+                        height: 20.w,
                       ),
                       CustomInput(
                         number: true,
@@ -218,7 +223,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         title: "Price",
                       ),
                       SizedBox(
-                        height: media.height * 0.01,
+                        height: 20.w,
                       ),
                       BlocBuilder<ChooseTypeCubit, String>(
                         builder: (context, state) {
@@ -226,34 +231,65 @@ class _AddProductScreenState extends State<AddProductScreen> {
                             state = widget.value!.type;
                           }
 
-                          return DropdownButton(
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: media.width * 0.08),
-                            onChanged: (value) {
-                              context
-                                  .read<ChooseTypeCubit>()
-                                  .chooseType(value!);
-                            },
-                            value: state,
-                            alignment: AlignmentDirectional.centerStart,
-                            hint: const Text(
-                              'Choose Category',
-                            ),
-                            items: const [
-                              DropdownMenuItem(
-                                value: 'electronics',
+                          return SizedBox(
+                            child: DropdownButton(
+                              padding: EdgeInsets.zero,
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: media.width * 0.05),
+                              onChanged: (value) {
+                                context
+                                    .read<ChooseTypeCubit>()
+                                    .chooseType(value!);
+                              },
+                              value: state,
+                              alignment: AlignmentDirectional.centerStart,
+                              hint: SizedBox(
+                                width: 140.w,
                                 child: Text(
-                                  'electronics',
-                                  textAlign: TextAlign.center,
+                                  'Choose Category',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge!
+                                      .copyWith(
+                                          color: Colors.white, fontSize: 25.sp),
                                 ),
                               ),
-                              DropdownMenuItem(
-                                value: 'fur',
-                                child: Text('Furniture',
-                                    textAlign: TextAlign.center),
-                              ),
-                            ],
+                              items: [
+                                DropdownMenuItem(
+                                  alignment: Alignment.centerLeft,
+                                  value: 'electronics',
+                                  child: SizedBox(
+                                    width: 140.w,
+                                    child: Text(
+                                      'electronics',
+                                      textAlign: TextAlign.center,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge!
+                                          .copyWith(
+                                              color: Colors.white,
+                                              fontSize: 18.sp),
+                                    ),
+                                  ),
+                                ),
+                                DropdownMenuItem(
+                                  alignment: Alignment.centerLeft,
+                                  value: 'fur',
+                                  child: SizedBox(
+                                    width: 140.w,
+                                    child: Text('Furniture',
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge!
+                                            .copyWith(
+                                                color: Colors.white,
+                                                fontSize: 18.sp)),
+                                  ),
+                                ),
+                              ],
+                            ),
                           );
                         },
                       ),
@@ -329,7 +365,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                                     decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius:
-                                            BorderRadius.circular(15)),
+                                            BorderRadius.circular(15.r)),
                                     width: media.width * 0.4,
                                     height: media.width * 0.12,
                                     child: Text(
@@ -339,7 +375,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                                           .bodyLarge!
                                           .copyWith(
                                               color: ColorTheme.main,
-                                              fontSize: 30),
+                                              fontSize: 25.sp),
                                     )),
                               ),
                             )

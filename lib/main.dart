@@ -49,6 +49,7 @@ class MyApp extends StatelessWidget {
       child: ScreenUtilInit(
           minTextAdapt: true,
           splitScreenMode: true,
+          useInheritedMediaQuery: true,
           // Use builder only if you need to use library outside ScreenUtilInit context
           builder: (_, __) {
             return MaterialApp(
@@ -56,7 +57,11 @@ class MyApp extends StatelessWidget {
                 title: 'Chakura Store',
                 onGenerateRoute: AppRouter.onGenerateRoute,
                 theme: ThemeData(
-                    primarySwatch: Colors.grey, canvasColor: ColorTheme.main),
+                    splashColor: Colors.transparent,
+                    useMaterial3: true,
+                    scaffoldBackgroundColor: ColorTheme.main,
+                    primarySwatch: Colors.grey,
+                    canvasColor: ColorTheme.main),
                 initialRoute: SplashScreen.routeName);
           }),
     );

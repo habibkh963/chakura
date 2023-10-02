@@ -73,13 +73,13 @@ class ProfileScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(15),
                                 color: ColorTheme.secondary.withOpacity(0.5)),
                             width: double.infinity,
-                            height: media.height * 0.2,
+                            height: media.height * 0.22,
                             padding: EdgeInsets.symmetric(horizontal: 10.w),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    height: media.height * 0.02,
+                                    height: media.height * 0.01,
                                   ),
                                   Text(
                                     "Name : ",
@@ -88,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
                                         .bodyLarge!
                                         .copyWith(
                                           color: Colors.white,
-                                          fontSize: 20.sp,
+                                          fontSize: 18.sp,
                                           fontWeight: FontWeight.bold,
                                         ),
                                   ),
@@ -99,12 +99,12 @@ class ProfileScreen extends StatelessWidget {
                                         .bodyLarge!
                                         .copyWith(
                                           color: Colors.white,
-                                          fontSize: 26.sp,
+                                          fontSize: 22.sp,
                                           fontWeight: FontWeight.bold,
                                         ),
                                   ),
                                   SizedBox(
-                                    height: media.height * 0.02,
+                                    height: media.height * 0.01,
                                   ),
                                   Text(
                                     "User_Id :${state.user.userId!}",
@@ -113,7 +113,7 @@ class ProfileScreen extends StatelessWidget {
                                         .bodyLarge!
                                         .copyWith(
                                             fontWeight: FontWeight.bold,
-                                            fontSize: 18.sp,
+                                            fontSize: 12.sp,
                                             color: Colors.white),
                                   ),
                                 ]),

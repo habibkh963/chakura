@@ -11,7 +11,7 @@ class SplassBloc extends Bloc<SplassEvent, SplassState> {
   SplassBloc() : super(SplassInitial()) {
     on<SplashEvent>((event, emit) async {
       print('as');
-      await Future.delayed(const Duration(milliseconds: 2000));
+      await Future.delayed(const Duration(milliseconds: 3000));
       emit(NavigateState());
     });
   }

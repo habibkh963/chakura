@@ -25,19 +25,25 @@ class _OrderState extends State<Order> {
     Size media = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-          title: Text(
-            'O R D E R S ',
-            style: Theme.of(context).textTheme.bodyText1!.copyWith(
-                  fontFamily: 'Poppins',
-                  color: Colors.white,
-                  fontSize: 25.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-          ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          iconTheme: const IconThemeData(color: Colors.white)),
+        title: Text(
+          'O R D E R S ',
+          style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                fontFamily: 'Poppins',
+                color: Colors.white,
+                fontSize: 25.sp,
+                fontWeight: FontWeight.w500,
+              ),
+        ),
+        centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+      ),
       body: SafeArea(
           child: BlocBuilder(
               bloc: context.read<OrdersBloc>()..add(GetOrderEvent()),
@@ -133,13 +139,12 @@ class _OrderState extends State<Order> {
                                               ),
                                               SizedBox(
                                                 width:
-                                                    constrainet.minWidth / 6.5,
-                                                child: const FittedBox(
-                                                  child: Text(
-                                                    'Master',
-                                                    style: TextStyle(
-                                                        color: Colors.white),
-                                                  ),
+                                                    constrainet.minWidth / 6.3,
+                                                child: Text(
+                                                  'Master',
+                                                  style: TextStyle(
+                                                      fontSize: 12.sp,
+                                                      color: Colors.white),
                                                 ),
                                               )
                                             ],
@@ -155,14 +160,14 @@ class _OrderState extends State<Order> {
                                               ),
                                               SizedBox(
                                                 width:
-                                                    constrainet.minWidth / 4.5,
+                                                    constrainet.minWidth / 4.3,
                                                 child: Text(
                                                   state.orders[index].status ==
                                                           null
                                                       ? ' Pending'
                                                       : '   ${state.orders[index].status}',
                                                   style: TextStyle(
-                                                      fontSize: 18.sp,
+                                                      fontSize: 12.sp,
                                                       color: Colors.white),
                                                 ),
                                               )
@@ -179,11 +184,14 @@ class _OrderState extends State<Order> {
                                               ),
                                               SizedBox(
                                                 width:
-                                                    constrainet.minWidth / 6.5,
+                                                    constrainet.minWidth / 5.0,
                                                 child: Text(
-                                                  '  ${state.orders[index].total}\$',
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  '${state.orders[index].total}\$',
                                                   style: TextStyle(
-                                                    fontSize: 15.sp,
+                                                    fontSize: 12.sp,
                                                     color: Colors.white,
                                                   ),
                                                 ),
